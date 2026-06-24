@@ -1,0 +1,525 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #2c1a0e;
+  background-color: #fdf6ee;
+  line-height: 1.7;
+}
+
+/* ── Navigation ── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(253, 246, 238, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e8d5c0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 48px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #7a3b1e;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: #8b5e3c;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #7a3b1e;
+}
+
+/* ── Hero ── */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 80px 80px;
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/402px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg');
+  background-color: #e8d5b7;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(253, 246, 238, 0.96) 0%,
+    rgba(253, 246, 238, 0.75) 55%,
+    rgba(253, 246, 238, 0.2) 100%
+  );
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+}
+
+.hero-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b07850;
+  margin-bottom: 16px;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700;
+  color: #3d1f0a;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: #7a5035;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  background: #7a3b1e;
+  color: #fdf6ee;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hero-btn:hover {
+  background: #5c2a12;
+  transform: translateY(-2px);
+}
+
+/* ── Sections ── */
+.section {
+  padding: 80px 48px;
+  background-color: #fdf6ee;
+}
+
+.warm-section {
+  background-color: #f5e6d3;
+  padding: 80px 48px;
+}
+
+/* ── Cards ── */
+.card {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  color: #3d1f0a;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: #5c3820;
+  line-height: 1.85;
+}
+
+.section-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b07850;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-intro {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #8b5e3c;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+/* ── About two-column ── */
+.card-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.card-text p {
+  color: #5c3820;
+  margin-bottom: 4px;
+}
+
+.card-img img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  display: block;
+  border: 4px solid #e8c9a8;
+}
+
+/* ── Journey lists ── */
+.ordered-list {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.ordered-list li {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 28px 0;
+  border-bottom: 1px solid #d4b896;
+}
+
+.ordered-list li:last-child {
+  border-bottom: none;
+}
+
+.list-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #c4956a;
+  min-width: 36px;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.list-content {
+  flex: 1;
+}
+
+.list-content strong {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: #3d1f0a;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.list-content p {
+  color: #6b4226;
+  font-size: 0.95rem;
+}
+
+.nested-list {
+  list-style: none;
+  margin-top: 10px;
+  border-left: 2px solid #c4956a;
+  padding-left: 20px;
+}
+
+.nested-list li {
+  display: block;
+  padding: 5px 0;
+  border-bottom: none;
+  color: #6b4226;
+  font-size: 0.92rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.nested-list li::before {
+  content: '— ';
+  color: #c4956a;
+}
+
+/* ── Supplies grid ── */
+.supplies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px;
+  background-color: #e8c9a8;
+  border: 1px solid #e8c9a8;
+  margin-top: 40px;
+}
+
+.supply-card {
+  background: #fdf6ee;
+  padding: 32px 28px;
+  transition: background 0.2s;
+}
+
+.supply-card:hover {
+  background: #f5e6d3;
+}
+
+.supply-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #c4956a;
+  margin-bottom: 12px;
+}
+
+.supply-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #3d1f0a;
+  margin-bottom: 10px;
+}
+
+.supply-card p {
+  font-size: 0.88rem;
+  color: #7a5035;
+  line-height: 1.65;
+}
+
+/* ── Full image ── */
+.img-full {
+  margin-top: 48px;
+}
+
+.img-full img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  border: 4px solid #e8c9a8;
+}
+
+.img-caption {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #b07850;
+  margin-top: 10px;
+  text-align: right;
+}
+
+/* ── Video ── */
+.video-wrap {
+  margin-top: 32px;
+  border: 4px solid #d4b896;
+  overflow: hidden;
+}
+
+.video-wrap iframe {
+  display: block;
+  width: 100%;
+}
+
+/* ── Gallery ── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  border: 3px solid #e8c9a8;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.02);
+  border-color: #c4956a;
+}
+
+.gallery-caption {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b07850;
+  margin-top: 10px;
+}
+
+/* ── Game ── */
+.game-box {
+  margin-top: 32px;
+}
+
+.game-link {
+  display: block;
+  border: 2px solid #c4956a;
+  padding: 32px 36px;
+  text-decoration: none;
+  color: inherit;
+  background: #fdf6ee;
+  transition: border-color 0.2s, background 0.2s;
+  max-width: 600px;
+}
+
+.game-link:hover {
+  border-color: #7a3b1e;
+  background: #f5e6d3;
+}
+
+.game-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.game-link h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #3d1f0a;
+  margin-bottom: 6px;
+}
+
+.game-link p {
+  font-size: 0.88rem;
+  color: #7a5035;
+  line-height: 1.6;
+  max-width: 380px;
+}
+
+.play-btn {
+  display: inline-block;
+  border: 2px solid #7a3b1e;
+  color: #7a3b1e;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 11px 26px;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.play-btn:hover {
+  background: #7a3b1e;
+  color: #fdf6ee;
+}
+
+/* ── Footer ── */
+.footer {
+  background: #3d1f0a;
+  color: #c4956a;
+  padding: 40px 48px;
+}
+
+.footer-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  color: #c4956a;
+  font-style: italic;
+}
+
+.footer-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c4956a;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: #fdf6ee;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+  .nav-links {
+    gap: 16px;
+  }
+  .hero {
+    padding: 60px 28px;
+  }
+  .section,
+  .warm-section {
+    padding: 60px 24px;
+  }
+  .card-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .card-img img {
+    height: 300px;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .game-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .supplies-grid {
+    grid-template-columns: 1fr;
+  }
+}
